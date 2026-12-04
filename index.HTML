@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudentHub | My Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b0f19;
+    color: #ffffff;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background: #111827;
+    padding: 30px 20px;
+    border-right: 1px solid #263044;
+    min-height: 100vh;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #8b9cff;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: white;
+}
+
+.sidebar h4 {
+    color: #7f8ba3;
+    font-size: 11px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.nav-item {
+    display: block;
+    padding: 13px;
+    color: #aeb9cc;
+    text-decoration: none;
+    border-radius: 9px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #25304a;
+    color: #9caeff;
+}
+
+/* MAIN CONTENT */
+.main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.topbar h2 {
+    font-size: 25px;
+}
+
+.topbar p {
+    color: #8994a8;
+    margin-top: 8px;
+}
+
+.profile {
+    background: #202b40;
+    padding: 12px 18px;
+    border-radius: 12px;
+    color: #b8c5ff;
+}
+
+/* WELCOME CARD */
+.welcome {
+    background: linear-gradient(120deg, #293b79, #5543a1);
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #e0e5ff;
+}
+
+/* STAT CARDS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #151e2e;
+    border: 1px solid #273247;
+    padding: 23px;
+    border-radius: 15px;
+}
+
+.card p {
+    color: #9ba8bc;
+    margin-bottom: 13px;
+}
+
+.card h2 {
+    font-size: 30px;
+}
+
+.purple {
+    color: #9d9aff;
+}
+
+.green {
+    color: #4adea5;
+}
+
+.orange {
+    color: #ffbd75;
+}
+
+/* SECTIONS */
+.section {
+    background: #151e2e;
+    border: 1px solid #273247;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.section p {
+    color: #aab5c7;
+}
+
+/* INPUTS AND BUTTONS */
+input, textarea {
+    width: 100%;
+    background: #0e1625;
+    border: 1px solid #34415a;
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    outline: none;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus {
+    border-color: #899bff;
+}
+
+button {
+    background: #7774e8;
+    border: none;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #625fd0;
+}
+
+.delete-btn {
+    background: #783b4a;
+    padding: 8px 12px;
+}
+
+.delete-btn:hover {
+    background: #a53f55;
+}
+
+/* TASK LIST */
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #202b40;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 12px;
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.task input {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+}
+
+.task-name {
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #78849a;
+}
+
+/* TIMETABLE */
+.schedule {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px;
+    border-bottom: 1px solid #34415a;
+}
+
+.schedule span {
+    color: #aab5c7;
+}
+
+/* PROGRESS */
+.progress-bar {
+    height: 12px;
+    background: #303c52;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #8a83ff;
+    transition: width 0.3s;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    text-align: center;
+    color: #758198;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 750px) {
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 18px;
+    }
+
+    .sidebar h4 {
+        display: none;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav-item {
+        margin: 0;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar h2 {
+        font-size: 20px;
+    }
+
+    .profile {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">Student<span>Hub.</span></div>
+
+    <h4>MENU</h4>
+
+    <nav class="nav-links">
+        <a class="nav-item active" data-page="dashboard">⌂ Dashboard</a>
+        <a class="nav-item" data-page="tasks">✓ My Tasks</a>
+        <a class="nav-item" data-page="timetable">▦ Timetable</a>
+        <a class="nav-item" data-page="notes">✎ My Notes</a>
+        <a class="nav-item" data-page="progress">◉ Progress</a>
+    </nav>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="today"></p>
+        </div>
+
+        <div class="profile">👤 Student</div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+
+        <div class="welcome">
+            <h1>Welcome Back! 👋</h1>
+            <p>Stay focused, keep learning and achieve your goals.</p>
+        </div>
+
+        <div class="stats">
+
+            <div class="card">
+                <p>Total Tasks</p>
+                <h2 class="purple" id="totalTasks">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Completed Tasks</p>
+                <h2 class="green" id="completedTasks">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Pending Tasks</p>
+                <h2 class="orange" id="pendingTasks">0</h2>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <h2>Today's Focus</h2>
+            <p>Complete your assignments and make time for learning something new.</p>
+            <br>
+            <button onclick="showPage('tasks')">View My Tasks →</button>
+        </div>
+
+        <div class="section">
+            <h2>Task Completion</h2>
+            <h3 id="dashboardPercent">0% completed</h3>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="dashboardBar"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- TASKS -->
+    <section id="tasks" class="page hidden">
+
+        <div class="section">
+            <h2>My Assignments & Tasks</h2>
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter your new task..."
+            >
+
+            <button onclick="addTask()">+ Add Task</button>
+
+            <div id="taskList"></div>
+        </div>
+
+    </section>
+
+    <!-- TIMETABLE -->
+    <section id="timetable" class="page hidden">
+
+        <div class="section">
+            <h2>My Study Timetable</h2>
+
+            <div class="schedule">
+                <strong>08:00 AM</strong>
+                <span>Morning Revision</span>
+            </div>
+
+            <div class="schedule">
+                <strong>10:00 AM</strong>
+                <span>College / Classes</span>
+            </div>
+
+            <div class="schedule">
+                <strong>02:00 PM</strong>
+                <span>Assignment Work</span>
+            </div>
+
+            <div class="schedule">
+                <strong>05:00 PM</strong>
+                <span>Self Study</span>
+            </div>
+
+            <div class="schedule">
+                <strong>08:00 PM</strong>
+                <span>Revision & Practice</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- NOTES -->
+    <section id="notes" class="page hidden">
+
+        <div class="section">
+            <h2>My Study Notes</h2>
+
+            <textarea
+                id="noteInput"
+                rows="10"
+                placeholder="Write your important notes here..."
+            ></textarea>
+
+            <button onclick="saveNotes()">Save Notes</button>
+
+            <p id="noteStatus"></p>
+        </div>
+
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="progress" class="page hidden">
+
+        <div class="section">
+            <h2>My Learning Progress</h2>
+
+            <h3 id="progressPercent">0%</h3>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <p id="progressMessage">Start completing tasks to track your progress.</p>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        © 2026 StudentHub. Made for better learning.
+    </footer>
+
+</main>
+
+<script>
+
+// SHOW CURRENT DATE
+document.getElementById("today").textContent =
+    new Date().toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+// LOAD SAVED DATA
+let tasks = JSON.parse(localStorage.getItem("studentTasks")) || [];
+
+document.getElementById("noteInput").value =
+    localStorage.getItem("studentNotes") || "";
+
+// NAVIGATION
+function showPage(page) {
+
+    document.querySelectorAll(".page").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    document.getElementById(page).classList.remove("hidden");
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    document.querySelector(`[data-page="${page}"]`)
+        .classList.add("active");
+
+    document.getElementById("pageTitle").textContent =
+        page.charAt(0).toUpperCase() + page.slice(1);
+}
+
+document.querySelectorAll(".nav-item").forEach(item => {
+    item.addEventListener("click", function() {
+        showPage(this.dataset.page);
+    });
+});
+
+// SAVE TASKS
+function saveTasks() {
+    localStorage.setItem("studentTasks", JSON.stringify(tasks));
+}
+
+// ADD TASK
+function addTask() {
+
+    const input = document.getElementById("taskInput");
+    const taskName = input.value.trim();
+
+    if (taskName === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    tasks.push({
+        id: Date.now() + Math.random(),
+        name: taskName,
+        completed: false
+    });
+
+    input.value = "";
+
+    saveTasks();
+    renderTasks();
+}
+
+// DISPLAY TASKS
+function renderTasks() {
+
+    const list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    if (tasks.length === 0) {
+        list.innerHTML = "<p>No tasks yet. Add your first task!</p>";
+    }
+
+    tasks.forEach(task => {
+
+        const div = document.createElement("div");
+        div.className = "task";
+
+        const left = document.createElement("div");
+        left.className = "task-left";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+
+        checkbox.addEventListener("change", () => {
+            task.completed = checkbox.checked;
+            saveTasks();
+            renderTasks();
+        });
+
+        const name = document.createElement("span");
+        name.className = "task-name";
+        name.textContent = task.name;
+
+        if (task.completed) {
+            name.classList.add("completed");
+        }
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", () => {
+            tasks = tasks.filter(t => t.id !== task.id);
+            saveTasks();
+            renderTasks();
+        });
+
+        left.append(checkbox, name);
+        div.append(left, deleteButton);
+        list.appendChild(div);
+    });
+
+    updateProgress();
+}
+
+// UPDATE DASHBOARD AND PROGRESS
+function updateProgress() {
+
+    const total = tasks.length;
+    const completed = tasks.filter(t => t.completed).length;
+    const pending = total - completed;
+
+    const percent = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("totalTasks").textContent = total;
+    document.getElementById("completedTasks").textContent = completed;
+    document.getElementById("pendingTasks").textContent = pending;
+
+    document.getElementById("dashboardPercent").textContent =
+        percent + "% completed";
+
+    document.getElementById("dashboardBar").style.width =
+        percent + "%";
+
+    document.getElementById("progressPercent").textContent =
+        percent + "%";
+
+    document.getElementById("progressBar").style.width =
+        percent + "%";
+
+    document.getElementById("progressMessage").textContent =
+        total === 0
+            ? "Start adding tasks to track your progress."
+            : percent === 100
+                ? "Excellent! You completed all your tasks!"
+                : "Keep going! You are making progress.";
+}
+
+// SAVE NOTES
+function saveNotes() {
+
+    const notes = document.getElementById("noteInput").value;
+
+    localStorage.setItem("studentNotes", notes);
+
+    document.getElementById("noteStatus").textContent =
+        "✓ Your notes have been saved!";
+}
+
+// INITIALIZE WEBSITE
+renderTasks();
+
+</script>
+
+</body>
+</html>
